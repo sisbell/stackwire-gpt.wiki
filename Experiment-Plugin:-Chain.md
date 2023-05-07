@@ -43,6 +43,8 @@ ${story}
 The response must be in JSON using the following structure. Only use these fields. {"characterAction": ""}
 ```
 
+# Project File
+
 Now create an project file called **project.yaml**
 
 ```yaml
@@ -107,6 +109,8 @@ blocks:
             rank: 3
             show: 2
 ```
+# Prompts
+
 In the project file above, notice that we have added both prompts to the chain. Since
 the chain runs 2 times, it will run the prompts in the following order
 1. structured-story.prompt
@@ -118,6 +122,8 @@ We also have the **character-action.prompt** excluded from the message history. 
 means is that this prompt and its result will not be part of the main chat context. It's a one-shot.
 This will be clearer in the explanation below.
 
+# Request-Response Flow
+## structured-story.prompt
 The **first** request will look like
 
 ```
@@ -150,6 +156,9 @@ The following is an example of a response. The Klingons are threatening the Fede
      Neutral Zone to investigate."
 }
 ````
+
+## character-action.prompt
+
 For the **second** request, let's ask AI for the _characterAction_ using the **character-action.prompt**
 ```
 Give me an action for Captain Kirk for the following story:
@@ -165,6 +174,8 @@ The response is the following. AI has generated a plausible user response for te
   "characterAction": "Captain Kirk ordered his crew to high alert and set course towards the Neutral Zone to investigate the threat from the Klingons."
 }
 ```
+
+## structured-story.prompt
 Now we do the **third** request using the **structured-story.prompt**. Notice how we substitute in the _characterAction_ generated from the previous prompt.
 
 ```
@@ -202,16 +213,17 @@ Based on the character action of "entering the Neutral Zone", we get the next sc
 ```
 This example shows how we can use chaining to simulate user input in a chain. 
 
-#### CLI
+# CLI
 To run the experiment
 
 > air run -b exp-1
-> 
-### Experiment Output Files
+
+
+# Output
 
 For each run, you will get a record of the request sent and response received:
 
-#### Request
+## Request Log
 ```json
 {
   "model": "gpt-3.5-turbo",
@@ -226,7 +238,7 @@ For each run, you will get a record of the request sent and response received:
   ]
 }
 ```
-#### Response
+## Response Log
 The response allows you to determine tokens used.
 ```json
 {
@@ -252,7 +264,7 @@ The response allows you to determine tokens used.
 }
 ```
 
-#### Metrics
+## Metrics Log
 The metrics.csv file will give you the performance times and token usage for each experiment. In this case, there was an alternating run of two prompts. 
 The story prompt takes 3.9 and 5.7 seconds to run.
 ```
