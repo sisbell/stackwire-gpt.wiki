@@ -6,8 +6,11 @@ useful for generating stories.
 # Prompt
 Create the prompt file.
 ```
-Write me a story about ${character}. The main character is ${mainCharacterName}. If no main character is given, choose one. Write one sentence only.
-The response should be in JSON using the following structure. Only use these fields. {"mainCharacterName": "", "story": ""}
+Write me a story about ${character}. The main character is ${mainCharacterName}. 
+If no main character is given, choose one. Write one sentence only.
+
+The response should be in JSON using the following structure. 
+Only use these fields. {"mainCharacterName": "", "story": ""}
 ```
 
 # Project File
@@ -55,8 +58,11 @@ To run the experiment command
 # Response
 On the first (chain) request, the prompt sent to OpenAI will be
 ```
-Write me a story about Commander in Starfleet. The main character is . If no main character is given, choose one. Write one sentence only.
-The response should be in JSON using the following structure. Only use these fields. {"mainCharacterName": "", "story": ""}
+Write me a story about Commander in Starfleet. The main character is . 
+If no main character is given, choose one. Write one sentence only.
+
+The response should be in JSON using the following structure. 
+Only use these fields. {"mainCharacterName": "", "story": ""}
 ```
 The content of the response looks like
 ```json
