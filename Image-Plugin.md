@@ -42,16 +42,6 @@ blocks:
 
 ```
 
-The project file above uses the **ImageGptPlugin**. The configuration is:
-
-| Field          | Description                                                                                                                                       |
-|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| sizes          | sizes of images to create: 256, 512, and 1024                                                                                                     |
-| imageCount     | number of images to generate. Optional, default value is 1.                                                                                       |  
-| responseFormat | url or b64_json. Optional, default value is 'url'. Url points to a remote location for the images, while b64_json is embedded in the output field |  
-| prompt         | prompt file to use for generating the image                                                                                                       |  
-| properties     | properties to substitute into the prompt                                                                                                          |  
-
 Note: the total images generated is:
 > sizes.length * imageCount
 
@@ -70,6 +60,16 @@ and
 ```
 Generate a picture of a fish with giant eyes
 ```
+# Configuration
+The project file above uses the **ImageGptPlugin**. The configuration is:
+
+| Field          | Description                                                                                                                                       |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| sizes          | sizes of images to create: 256, 512, and 1024                                                                                                     |
+| imageCount     | number of images to generate. Optional, default value is 1.                                                                                       |  
+| responseFormat | url or b64_json. Optional, default value is 'url'. Url points to a remote location for the images, while b64_json is embedded in the output field |  
+| prompt         | prompt file to use for generating the image                                                                                                       |  
+| properties     | properties to substitute into the prompt                                                                                                          |  
 
 # Output
  If b64_json is specified as the responseFormat, the b64 blob will be included in the response,
