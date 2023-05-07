@@ -1,1 +1,5 @@
-Welcome to the stackwire-gpt wiki!
+# Usage
+* [Batch Command](Batch-Command)
+* [Generate Images](Generate-Images)
+* [Single Prompt](Single-Prompt)
+
