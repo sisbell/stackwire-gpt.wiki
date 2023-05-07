@@ -100,6 +100,7 @@ blocks:
 
 ```
 
+# Configuration
 | Field                       | Description                                                                                                          |
 |-----------------------------|----------------------------------------------------------------------------------------------------------------------|
 | configuration.requestParams | configuration parameters that are sent to OpenAI. You may add any legal parameters that OpenAI uses. Required field. |
