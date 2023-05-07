@@ -1,3 +1,4 @@
+# Prompt
 Batches are useful when you have a number of prompts that you want to generate output for.
 
 First create a prompt file. Borrowing an example prompt from DeepLearning.AI, create a prompt file. 
@@ -15,6 +16,8 @@ that are relevant to the price and perceived value.
 
 Review: ```${prod_review}```
 ```
+
+# Data File
 Next create a data file called **product.json**. This file contains your batch inputs.
 
 Note how ${prod_review} in the prompt file matches the name of _prod_review_ key in the data file. This is how the tool does the substitution for creating 
@@ -54,7 +57,8 @@ The second prompt would be
 ```
 Reduce this statement: Needed a nice lamp for my bedroom, and this one had additional storage and not too high of a price point. Got it fast - arrived in 2 days. The string to..
 ```
-To continue the example, create a project file called **product.yaml**. Note that the prompt and data file point to the files we previously created. 
+# Project File
+To continue the example, create a project file called **project.yaml**. Note that the prompt and data file point to the files we previously created. 
 You may include more than one batch object in the array.
 ```yaml
 ---
@@ -103,7 +107,7 @@ blocks:
 | executions[n].id            | unique id of the batch job. Required field.                                                                          |
 | executions[n].prompt        | path of your prompt template file. Required field.                                                                   |
 
-#### Output
+# Output
 The output looks something like below. I've truncated the actual results to improve readability.
 ```json
 {
@@ -143,7 +147,7 @@ The output looks something like below. I've truncated the actual results to impr
   ]
 }
 ```
-#### CLI
+# CLI
 To run the batch command with _blockId_ product-1
 
 > air run -b product-1
