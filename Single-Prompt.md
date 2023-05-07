@@ -3,12 +3,14 @@ In the following case we will use a single prompt feeding back into itself. This
 can be used for maintaining a strong context between requests, something particularly
 useful for generating stories.
 
+# Prompt
 Create the prompt file.
 ```
 Write me a story about ${character}. The main character is ${mainCharacterName}. If no main character is given, choose one. Write one sentence only.
 The response should be in JSON using the following structure. Only use these fields. {"mainCharacterName": "", "story": ""}
 ```
 
+# Project File
 Now create the project file: **project.yaml**. Note that we are defining the _character_ value as "Commander in Starfleet"
 but are not defining any _mainCharacterName_. We will let the AI do this for us.
 
@@ -45,10 +47,12 @@ the AI may add in addition to the JSON response. For example, the following case
 
 > "As an AI assistant...{"foo" :" "bar"}"
 
+# CLI
 To run the experiment command
 
 > air run -b exp-1
 
+# Response
 On the first (chain) request, the prompt sent to OpenAI will be
 ```
 Write me a story about Commander in Starfleet. The main character is . If no main character is given, choose one. Write one sentence only.
