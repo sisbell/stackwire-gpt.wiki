@@ -1,4 +1,4 @@
-# Generate Images
+# Prompt File
 First, create a prompt file for images. Call it **image.prompt**.
 ```
 Generate a picture of a ${creature} with ${feature}
@@ -7,6 +7,7 @@ The _${}_ is a value that can be substituted with a property. You don't have to 
 in the prompt but they can be convenient if you want to vary the prompt without needing
 to create a separate file each time.
 
+# Project File
 Now create a project file **project.yaml**. 
 
 ```yaml
@@ -70,7 +71,7 @@ and
 Generate a picture of a fish with giant eyes
 ```
 
-#### Output
+# Output
  If b64_json is specified as the responseFormat, the b64 blob will be included in the response,
 otherwise it includes a URL to the generated image.
 
