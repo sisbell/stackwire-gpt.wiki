@@ -62,20 +62,65 @@ pluginServers:
 
 ```
 
-# Writing Prompts
+# Prompts and Descriptions
 The Official Plugin documentation states
 
 ```
 Just like with prompting other language models,you will want to  
 test out multiple prompts and descriptions to see what works best.
 ```
-This tool is designed to allow rapid prototyping and testing of prompts and descriptions.
 
-ChatGPT UI will 
+This tool is designed to allow rapid prototyping and testing of prompts and descriptions. 
+
+First, let look at the  _project.yaml_ file. It configures the _manifestPrompt_ field to be the contents of the _manifest.prompt_ file and the the _apiDescription_ to be the contents of the _description.txt_ file.
+
+```yaml
+---
+projectName: plugin-quickstart
+projectVersion: '1.0'
+pluginServers:
+  - serverId: todo-json
+    configuration:
+      manifestPrompt: manifest.prompt # The prompt for plugin manifest
+      apiDescription: description.txt # The openapi description
+```
+
+## Plugin Prompt
+Let's take a look at how prompts work. Prompts are contained in the _description_for_model_ field of the plugin manifest. ChatGPT UI will 
 use the _description_for_model_ field as a prompt. This instructs ChatGPT on how to use your plugin.
-You can also include information such as the max number of tokens, temperature or other parameters. 
-These should be considered hints, not strict rules that ChatGPT will follow.
+You can also include information such as the max number of tokens, temperature or other parameters. These should be considered hints, not strict rules that ChatGPT will follow.
 
+Given the potentially large size of a prompt, it's not convenient to modify the manifest. It's better to use a variable ${manifestPrompt} as the value for the _description_for_model_ field. This also has an advantage of being able to reuse the plugin manifest file, while merely configuring the project to use a different prompt file.
+
+```
+{
+    "schema_version": "v1",
+    "name_for_human": "TODO Plugin (no auth)",
+    "name_for_model": "todo",
+    "description_for_human": "Plugin for managing a TODO list, you can add, remove and view your TODOs.",
+    "description_for_model": "${manifestPrompt}",
+    "auth": {
+      "type": "none"
+    },
+    "api": {
+      "type": "openapi",
+      "url": "http://localhost:5003/openapi.yaml",
+      "is_user_authenticated": false
+    },
+    "logo_url": "http://localhost:5003/logo.png",
+    "contact_email": "legal@example.com",
+    "legal_info_url": "http://example.com/legal"
+  }
+```
+
+If the content of our prompt file is
+
+```
+A plugin that allows the user to create and manage a TODO list using ChatGPT.
+If you do not know the user's username, ask them first before making queries to the plugin.
+Otherwise, use the username global
+```
+then at runtime, it will return to ChatGPT as
 
 ```json
 {
@@ -83,7 +128,7 @@ These should be considered hints, not strict rules that ChatGPT will follow.
     "name_for_human": "TODO Plugin (no auth)",
     "name_for_model": "todo",
     "description_for_human": "Plugin for managing a TODO list, you can add, remove and view your TODOs.",
-    "description_for_model": "Plugin for managing a TODO list, you can add, remove and view your TODOs.",
+    "description_for_model": "A plugin that allows the user to create and manage a TODO list using ChatGPT. If you do not know the user's username, ask them first before making queries to the plugin. Otherwise, use the username global",
     "auth": {
       "type": "none"
     },
@@ -98,7 +143,7 @@ These should be considered hints, not strict rules that ChatGPT will follow.
   }
   
 ```
-
+## Plugin Description
 The OpenAPI spec file contains the descriptions of the plugin and of all its endpoints. This file is how ChatGPT learns how to use your API.
 The documentation states
 
@@ -107,15 +152,32 @@ When a query is run in ChatGPT, it will look at the description that is defined
 in the info section to determine if the plugin is relevant for the user query.
 ```
 
-The plugin description looks like
+The plugin description looks like the following. Note that during the server runtime _${apiDescription}_ will include the contents of
+the  _description.txt_ file. 
 
 ```yaml
 openapi: 3.0.1
 info:
   title: TODO Plugin
-  description: A plugin that allows the user to create and manage a TODO list using ChatGPT. If you do not...
+  description: ${apiDescription}
   version: 'v1'
 ```
+
+The default _description.txt_ file content is:
+```
+A plugin that allows the user to create and manage a TODO list using ChatGPT.
+```
+During runtime when ChatGPT queries your plugin the spec file will look like:
+
+```yaml
+openapi: 3.0.1
+info:
+  title: TODO Plugin
+  description: A plugin that allows the user to create and manage a TODO list using ChatGPT.
+  version: 'v1'
+
+```
+If you want to change the description just modify the _description.txt_ file
 
 # Plugin Sever
 ## Starting Local Server
