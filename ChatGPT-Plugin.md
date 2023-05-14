@@ -7,6 +7,7 @@ The Official Plugin documentation states
 Just like with prompting other language models,you will want to  
 test out multiple prompts and descriptions to see what works best.
 ```
+This tool is designed to allow rapid prototyping and testing of prompts and descriptions.
 
 ChatGPT UI will 
 use the _description_for_model_ field as a prompt. This instructs ChatGPT on how to use your plugin.
@@ -36,13 +37,15 @@ These should be considered hints, not strict rules that ChatGPT will follow.
   
 ```
 
-The other place for a prompt is the OpenAPI file. The documentation states
+The OpenAPI spec file contains the descriptions of the plugin and of all its endpoints. This file is how ChatGPT learns how to use your API.
+The documentation states
 
 ```
 When a query is run in ChatGPT, it will look at the description that is defined 
 in the info section to determine if the plugin is relevant for the user query.
 ```
 
+The plugin description looks like
 
 ```yaml
 openapi: 3.0.1
@@ -119,16 +122,11 @@ to
 }
 ```
 ## Refresh Plugin Configuration
-You can also modify the following files without shutting down the server. However,
-you will need to refresh the plugin within the ChatGPT UI.
-* descriptions.txt
+You can also modify the following files without shutting down the server. To refresh, just create a new Chat. ChatGPT UI will query your
+your plugin manifest again
+
 * manifest.prompt
 * ai-plugin.json
-* openapi.yaml
-
-When you toggle the plugin off then on, you will see that ChatGPT UI re-queries
-your plugin manifest. This will allow you to change the prompt without shutting
-down your server. Note that ChatGPT did not query for your new _openapi.yaml_ file.
 
 ```
 2023-05-14 10:32:42.873090 Request: OPTIONS - /.well-known/ai-plugin.json
@@ -136,9 +134,13 @@ down your server. Note that ChatGPT did not query for your new _openapi.yaml_ fi
 ```
 
 To refresh the OpenAPI specification, you will need to go to the plugin store and
-install a new plugin. You will need to do this anytime you change the API endpoints
-or modify descriptions.
+install a new plugin. You will need to do this anytime you change the API endpoints, 
+specifically anytime you change the following files:
 
+* openapi.yaml
+* descriptions.txt
+
+You will see the following sequence of calls to your local plugin server.
 ```
 2023-05-14 10:47:08.654847 Request: OPTIONS - /.well-known/ai-plugin.json
 2023-05-14 10:47:08.659211 Request: GET - /.well-known/ai-plugin.json
@@ -146,7 +148,7 @@ or modify descriptions.
 2023-05-14 10:47:08.673227 Request: GET - /openapi.yaml
 ```
 
-# Installing Plugin
+# Installing a ChatGPT Plugin
 Go to your ChatGPT UI and start a new chat. You will see that no plugins are installed.
 
 <img width="535" alt="no-plugins" src="https://github.com/sisbell/stackwire-gpt/assets/64116/56d71806-483f-4fc2-86ab-d9a7cb840458">
@@ -173,8 +175,9 @@ If everything is ok, you should process to "found plugin" step (see below). Note
 After installing, you will be re-directed back to the main ChatGPT UI with a notice that the plugin is now enabled.
 <img width="1102" alt="plugin-installed" src="https://github.com/sisbell/stackwire-gpt/assets/64116/dc0c459f-928e-46e4-83ac-14f3f81cf0d2">
 
-# Using Plugin
+# Using the Plugin
 Remember in the configuration we specified mike's todo list. So I just tell ChatGPT than I'm mike and it will pull the correct list.
-<img width="620" alt="mike-todo" src="https://github.com/sisbell/stackwire-gpt/assets/64116/fa651c9d-ee7b-49f5-8e87-17a6ec733f07">
+
+<img width="589" alt="mike-todo-expanded" src="https://github.com/sisbell/stackwire-gpt/assets/64116/031f90ab-5dc5-47a9-b9e9-6b0d33f18f67">
 
 
