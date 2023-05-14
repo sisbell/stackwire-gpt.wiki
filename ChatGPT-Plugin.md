@@ -1,5 +1,67 @@
 A ChatGPT plugin server hosts a set of web-based endpoints that ChatGPT can query to obtain information not in its general knowledge base. This may be customer specific or company specific data. The endpoints may return structured data like JSON or XML. Or the endpoints may return text information in a non-structured format.
 
+# Project Structure
+
+The project.yaml file (see below) shows the configuration for two different plugin servers. The first server is called todo-json. It returns responses in JSON format. 
+
+The mocked requests are configured with
+* **path**: the relative path of the request.
+* **method**: the HTTP method for the mocked response. This can be get, post, put or delete.
+* **response**: this points to a file containing the mocked content. It will read this file from the filesystem and return to ChatGPT
+* **contentType**: the content-type header returned to the caller. By default, this is "application/json". Use this field if you need to change the default.
+
+```yaml
+---
+projectName: plugin-quickstart
+projectVersion: '1.0'
+projectType: plugin
+pluginServers:
+  - serverId: todo-json
+    # mocked requests
+    requests:
+      - path: "/todos/mike"
+        method: get
+        response: responses/todos-mike.json # returns the content of this file
+      - path: "/todos/global"
+        method: get
+        response: responses/todos-global.json
+      - path: "/todos/user"
+        method: get
+        response: responses/todos-global.json
+    resources:
+      logo: resources/logo.png
+      api: resources/openapi.yaml
+      manifest: resources/ai-plugin.json
+    configuration:
+      manifestPrompt: manifest.prompt # The prompt for plugin manifest
+      apiDescription: description.txt # The openapi description
+
+  # Changes content type to text, adds a different user for testing
+  - serverId: todo-text
+    requests:
+      - path: "/todos/kaleb"
+        method: get
+        contentType: text/plain
+        response: responses/todos-kaleb.text
+      - path: "/todos/global"
+        contentType: text/plain
+        method: get
+        response: responses/todos-global.text
+      - path: "/todos/user"
+        contentType: text/plain
+        method: get
+        response: responses/todos-global.text
+    resources:
+      logo: resources/logo.png
+      api: resources/openapi.yaml
+      manifest: resources/ai-plugin.json
+    configuration:
+      prompt: manifest.prompt
+      apiDescription: description.txt
+      showHttpHeaders: true # Show http headers in logs
+
+```
+
 # Writing Prompts
 The Official Plugin documentation states
 
