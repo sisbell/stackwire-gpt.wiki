@@ -53,7 +53,7 @@ info:
 ```
 
 # Plugin Sever
-## Starting Server
+## Starting Local Server
 
 To start a mocked instance of the plugin server
 ```
@@ -90,6 +90,7 @@ The server will also display the requests that are being made by the ChatGPT UI.
 2023-05-14 09:12:09.434501 Request: GET - /todos/mike
 	Using response file responses/todos-mike.json
 ```
+
 ## Modify Mock Responses
 You can modify any of the mocked response data without restarting the server. For example, you could change
 _todos-mike.json_
@@ -145,6 +146,35 @@ or modify descriptions.
 2023-05-14 10:47:08.673227 Request: GET - /openapi.yaml
 ```
 
+# Installing Plugin
+Go to your ChatGPT UI and start a new chat. You will see that no plugins are installed.
 
+<img width="535" alt="no-plugins" src="https://github.com/sisbell/stackwire-gpt/assets/64116/56d71806-483f-4fc2-86ab-d9a7cb840458">
+
+Now click on "No plugins enabled" drop down. You will see a UI element to take you to the "Plugin Store". Press it.
+
+<img width="672" alt="goto-plugin-store" src="https://github.com/sisbell/stackwire-gpt/assets/64116/be0bdd13-fbb4-4824-b26e-333dfdcbfbf7">
+
+Click "Develop your own plugin"
+
+<img width="1351" alt="plugin-store" src="https://github.com/sisbell/stackwire-gpt/assets/64116/9c711217-91e5-4709-806b-f63de1a133cd">
+
+Enter the domain and port that is specified in your plugin manifest. Now press "Find manifest file"
+
+<img width="776" alt="enter-website" src="https://github.com/sisbell/stackwire-gpt/assets/64116/a83aa9a8-2b35-4b0e-bb18-79b582a7f707">
+
+If everything is ok, you should process to "found plugin" step (see below). Note the checkmarks next to "Validated manifest" and "Validated OpenAPI specs". If you were to receive a failure during this step it could be due to any of the following.
+1. Failure of manifest or specs validation
+2. Server is not running
+3. CORS is not enabled on your server
+
+<img width="828" alt="found-plugin" src="https://github.com/sisbell/stackwire-gpt/assets/64116/0d2d11eb-1446-4971-a2e5-4538bda54e5f">
+ 
+After installing, you will be re-directed back to the main ChatGPT UI with a notice that the plugin is now enabled.
+<img width="1102" alt="plugin-installed" src="https://github.com/sisbell/stackwire-gpt/assets/64116/dc0c459f-928e-46e4-83ac-14f3f81cf0d2">
+
+# Using Plugin
+Remember in the configuration we specified mike's todo list. So I just tell ChatGPT than I'm mike and it will pull the correct list.
+<img width="620" alt="mike-todo" src="https://github.com/sisbell/stackwire-gpt/assets/64116/fa651c9d-ee7b-49f5-8e87-17a6ec733f07">
 
 
