@@ -15,51 +15,38 @@ The mocked requests are configured with
 projectName: plugin-quickstart
 projectVersion: '1.0'
 projectType: plugin
+defaultConfig:
+  properties:
+    port: 5003
+    nameForHuman: TODO Plugin (no auth)
+    nameForModel: todo
+    descriptionForHuman: Plugin for managing a TODO list, you can add, remove and view your TODOs.
+  mockedRequests:
+    - path: "/todos/global"
+      method: get
+      mockedResponse: todos-global.json
+    - path: "/todos/user"
+      method: get
+      mockedResponse: todos-global.json
+
 pluginServers:
-  - serverId: todo-json
+  - serverId: todo-mike
+    flavor: mike
     # mocked requests
-    requests:
+    mockedRequests:
       - path: "/todos/mike"
         method: get
-        response: responses/todos-mike.json # returns the content of this file
-      - path: "/todos/global"
-        method: get
-        response: responses/todos-global.json
-      - path: "/todos/user"
-        method: get
-        response: responses/todos-global.json
-    resources:
-      logo: resources/logo.png
-      api: resources/openapi.yaml
-      manifest: resources/ai-plugin.json
-    configuration:
-      manifestPrompt: manifest.prompt # The prompt for plugin manifest
-      apiDescription: description.txt # The openapi description
+        mockedResponse: todos.json # returns the content of this file
 
-  # Changes content type to text, adds a different user for testing
-  - serverId: todo-text
-    requests:
+  # Adds a different user for testing
+  - serverId: todo-kaleb
+    flavor: kaleb
+    mockedRequests:
       - path: "/todos/kaleb"
         method: get
-        contentType: text/plain
-        response: responses/todos-kaleb.text
-      - path: "/todos/global"
-        contentType: text/plain
-        method: get
-        response: responses/todos-global.text
-      - path: "/todos/user"
-        contentType: text/plain
-        method: get
-        response: responses/todos-global.text
-    resources:
-      logo: resources/logo.png
-      api: resources/openapi.yaml
-      manifest: resources/ai-plugin.json
-    configuration:
-      prompt: manifest.prompt
-      apiDescription: description.txt
-      showHttpHeaders: true # Show http headers in logs
-
+        mockedResponse: todos.json
+        properties:
+          showHttpHeaders: true # Show http headers in logs
 ```
 
 # Prompts and Descriptions
@@ -72,19 +59,6 @@ test out multiple prompts and descriptions to see what works best.
 
 This tool is designed to allow rapid prototyping and testing of prompts and descriptions. 
 
-First, let look at the  _project.yaml_ file. It configures the _manifestPrompt_ field to be the contents of the _manifest.prompt_ file and the the _apiDescription_ to be the contents of the _description.txt_ file.
-
-```yaml
----
-projectName: plugin-quickstart
-projectVersion: '1.0'
-pluginServers:
-  - serverId: todo-json
-    configuration:
-      manifestPrompt: manifest.prompt # The prompt for plugin manifest
-      apiDescription: description.txt # The openapi description
-```
-
 ## Plugin Prompt
 Let's take a look at how prompts work. Prompts are contained in the _description_for_model_ field of the plugin manifest. ChatGPT UI will 
 use the _description_for_model_ field as a prompt. This instructs ChatGPT on how to use your plugin.
@@ -92,25 +66,28 @@ You can also include information such as the max number of tokens, temperature o
 
 Given the potentially large size of a prompt, it's not convenient to modify the manifest. It's better to use a variable ${manifestPrompt} as the value for the _description_for_model_ field. This also has an advantage of being able to reuse the plugin manifest file, while merely configuring the project to use a different prompt file.
 
+Also note that the _defaultConfig_ properties in the _project.yaml_ file will be substituted into the plugin manifest below.
+
 ```
 {
     "schema_version": "v1",
-    "name_for_human": "TODO Plugin (no auth)",
-    "name_for_model": "todo",
-    "description_for_human": "Plugin for managing a TODO list, you can add, remove and view your TODOs.",
+    "name_for_human": "${nameForHuman}",
+    "name_for_model": "${nameForModel}",
+    "description_for_human": "${descriptionForHuman}",
     "description_for_model": "${manifestPrompt}",
     "auth": {
       "type": "none"
     },
     "api": {
       "type": "openapi",
-      "url": "http://localhost:5003/openapi.yaml",
+      "url": "http://localhost:${port}/openapi.yaml",
       "is_user_authenticated": false
     },
-    "logo_url": "http://localhost:5003/logo.png",
+    "logo_url": "http://localhost:${port}/logo.png",
     "contact_email": "legal@example.com",
     "legal_info_url": "http://example.com/legal"
   }
+  
 ```
 
 If the content of our prompt file is
@@ -143,41 +120,6 @@ then at runtime, it will return to ChatGPT as
   }
   
 ```
-## Plugin Description
-The OpenAPI spec file contains the descriptions of the plugin and of all its endpoints. This file is how ChatGPT learns how to use your API.
-The documentation states
-
-```
-When a query is run in ChatGPT, it will look at the description that is defined 
-in the info section to determine if the plugin is relevant for the user query.
-```
-
-The plugin description looks like the following. Note that during the server runtime _${apiDescription}_ will include the contents of
-the  _description.txt_ file. 
-
-```yaml
-openapi: 3.0.1
-info:
-  title: TODO Plugin
-  description: ${apiDescription}
-  version: 'v1'
-```
-
-The default _description.txt_ file content is:
-```
-A plugin that allows the user to create and manage a TODO list using ChatGPT.
-```
-During runtime when ChatGPT queries your plugin the spec file will look like:
-
-```yaml
-openapi: 3.0.1
-info:
-  title: TODO Plugin
-  description: A plugin that allows the user to create and manage a TODO list using ChatGPT.
-  version: 'v1'
-
-```
-If you want to change the description just modify the _description.txt_ file
 
 # Plugin Sever
 ## Starting Local Server
