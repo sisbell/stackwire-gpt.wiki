@@ -60,6 +60,8 @@ Ask for some specific areas that you are interested in
 
 <img width="885" alt="health plugins" src="https://github.com/sisbell/stackwire-gpt/assets/64116/51ca762c-94e6-4cb1-9491-44372fa257e5">
 
+<img width="807" alt="time" src="https://github.com/sisbell/stackwire-gpt/assets/64116/2993c65c-84ef-4450-afb5-63f65b8392cb">
+
 Find some more general information about category breakdowns
 <img width="854" alt="plugin-categories" src="https://github.com/sisbell/stackwire-gpt/assets/64116/d70300df-cd93-4e14-aab1-b8524d494ebf">
 
