@@ -1,7 +1,7 @@
 This plugin runs locally on your device and allows you to discover ChatGPT Plugins. What better way to discover and explore ChatGPT Plugins than with ChatGPT itself.
 
 # Install Dart And Stackwire gpt tool
-Make sure your have Dart installed. Follow the instructions, in the link below.
+Make sure you have Dart installed. Follow the instructions, in the link below.
 
 https://dart.dev/get-dart
 
